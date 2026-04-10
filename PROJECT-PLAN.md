@@ -1,4 +1,4 @@
-## GENOME ANALYSIS OF ENTEROCOCCUS FAECIUM
+## GENOME ANALYSIS - RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum
 
 ### 1. AIM
 
