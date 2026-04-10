@@ -25,22 +25,18 @@ All datasets correspond to E. faecium grown under different conditions (e.g., ri
 
 -------
 
-
-
-<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/d2276102-32ee-4549-8069-9ae0769bd7aa" />
-
 ### 4.ANALYSIS PLAN
-
 
 | Step | Analysis | Tools | Description | Time |
 |------|---------|-------|------------|------|
 | A1 | Quality Control & Trimming | FastQC, MultiQC, Trimmomatic | Assess raw read quality, remove adapters and low-quality bases, and validate cleaned reads | ~1h |
-| A2 | Genome Assembly | Flye, BWA, Pilon, RepeatMasker | Assemble long reads into a draft genome, polish using Illumina reads, and mask repetitive regions | ~17h ⚠ |
-| A3 | Assembly Evaluation | QUAST, BUSCO, MUMmerplot | Evaluate assembly quality, completeness, and structural accuracy | ~2h |
-| A4 | Genome Annotation | Prokka, eggNOGmapper, MOB-suite, ABRicate | Predict genes, assign functions, identify plasmids, and detect antibiotic resistance genes | ~13h ⚠ |
+| A2 | Genome Assembly | Canu | Assemble long reads into a draft genome | ~17h ⚠ |
+| A3 | Assembly Evaluation | QUAST, BUSCO, MUMmerplot | Evaluate assembly quality, completeness, and structural accuracy, including synteny comparison | ~2h |
+| A4 | Genome Annotation | Prokka | Predict genes and generate annotation files for downstream analyses | <5 min |
 | A5A | RNA-seq Analysis | BWA, SAMtools, HTSeq, DESeq2 | Map RNA reads, count reads per gene, and identify differentially expressed genes | ~19h ⚠ |
 | A5B | Tn-seq Analysis | BWA, SAMtools, TRANSIT | Identify genes essential for survival in human serum | ~2h |
-| A6 | Visualisation & Additional Analyses | IGV, BLAST, ACT, SAMtools, BCFtools | Visualise genome features, compare genomes, and analyse variants | — |
+| A6 | Genome Comparison (Extra) | BLAST, ACT | Compare assembled genome with reference to assess synteny | ~30 min |
+| A7 | Variant Analysis (Extra) | SAMtools, BCFtools | Identify SNPs and genomic variants | ~1–2h |
 
 -------
 
@@ -53,11 +49,11 @@ Planned execution workflow:
 
 | Week | Task | Input | Output |
 |------|------|-------|--------|
-| Week 1 | Perform quality control and trimming; initiate genome assembly  | Raw reads (.fastq.gz) | QC reports, trimmed reads, draft genome assembly (.fasta) |
-| Week 2 | Evaluate genome assembly; start genome annotation | Assembly (.fasta) | Quality reports (QUAST, BUSCO), annotation files (.gff, .faa) |
-| Week 3 | Perform RNA-seq and Tn-seq analyses in parallel | Trimmed reads + genome | BAM files, count table, essential genes |
-| Week 4 | Complete downstream analyses, including visualisation and preliminary interpretation | Analysis outputs (counts, BAM, annotations) | Plots, visualisations, preliminary results |
-| Week 5 | Perform detailed result interpretation and compare findings with the reference study | Analysis results | Biological insights, comparison summary |
+| Week 1 | Perform quality control and trimming; initiate genome assembly (Canu) | Raw reads (.fastq.gz) | QC reports, trimmed reads, draft genome assembly (.fasta) |
+| Week 2 | Evaluate genome assembly and perform genome annotation (Prokka) | Assembly (.fasta) | Quality reports (QUAST, BUSCO), annotation files (.gff, .faa) |
+| Week 3 | Perform RNA-seq analysis (mapping, counting, differential expression) | Trimmed RNA reads + genome | BAM files, count table, DE results |
+| Week 4 | Perform Tn-seq analysis and SNP/variant calling | Tn-seq reads + BAM files | Essential genes list, variants (.vcf) |
+| Week 5 | Visualisation and detailed result interpretation; compare with reference study | Analysis outputs (DE results, variants, annotations) | Plots, biological insights, comparison summary |
 | Week 6 | Finalise GitHub documentation, prepare figures, and complete presentation | All results and figures | Final report, GitHub wiki, presentation slides |
 
 
@@ -66,8 +62,23 @@ Planned execution workflow:
 Longer analyses such as genome assembly, RNA-seq processing, and functional annotation will be prioritised early and executed using batch jobs to optimise time efficiency.
 
 -------
+### 6. EXTRA ANALYSES
 
-### 6. POTENTIAL BOTTLENECKS
+🔸Genome Comparison
+
+Tools: BLAST, ACT
+
+Compares the assembled genome with a reference to assess similarity and identify structural differences.
+
+🔸Variant Analysis
+
+Tools: SAMtools, BCFtools
+
+Detects SNPs and small variants, providing insights into genetic differences and potential functional impact.
+
+-------
+
+### 7. POTENTIAL BOTTLENECKS
 
 Several steps in the workflow are computationally intensive and may act as bottlenecks, particularly genome assembly, RNA-seq analysis, and functional annotation. These steps require long runtimes and large storage space due to the generation of intermediate files such as BAM files.
 
@@ -75,7 +86,7 @@ To address these challenges, computationally demanding analyses will be executed
 
 -------
 
-### 7. DATA MANAGEMENT PLAN
+### 8. DATA MANAGEMENT PLAN
 
 The project data will be organised using a structured directory system separating raw data, processed data, analysis outputs, and code.
 
