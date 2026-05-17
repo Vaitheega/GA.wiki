@@ -34,9 +34,9 @@ All datasets correspond to E. faecium grown under different conditions (e.g., ri
 | A3 | Assembly Evaluation | QUAST, BUSCO, MUMmerplot | Evaluate assembly quality, completeness, and structural accuracy, including synteny comparison | ~2h |
 | A4 | Genome Annotation | Prokka | Predict genes and generate annotation files for downstream analyses | <5 min |
 | A5A | RNA-seq Analysis | BWA, SAMtools, HTSeq, DESeq2 | Map RNA reads, count reads per gene, and identify differentially expressed genes | ~19h ⚠ |
-| A5B | Tn-seq Analysis | BWA, SAMtools, TRANSIT | Identify genes essential for survival in human serum | ~2h |
-| A6 | Genome Comparison (Extra) | BLAST, ACT | Compare assembled genome with reference to assess synteny | ~30 min |
-| A7 | Variant Analysis (Extra) | SAMtools, BCFtools | Identify SNPs and genomic variants | ~1–2h |
+| A5B | Antibiotic Resistance Analysis (Extra) | ResFinder | Identify antimicrobial resistance genes present in the genome | ~30 min |
+| A6 | Sequence Similarity Analysis (Extra) | BLAST | Compare sequences against reference databases to identify similar genes and validate annotations | ~30 min |
+| A7 | Result Interpretation & Visualization | DESeq2, plots | Interpret differential expression results and visualize significant gene expression patterns | ~1h |
 
 -------
 
@@ -52,8 +52,8 @@ Planned execution workflow:
 | Week 1 | Perform quality control and trimming; initiate genome assembly (Canu) | Raw reads (.fastq.gz) | QC reports, trimmed reads, draft genome assembly (.fasta) |
 | Week 2 | Evaluate genome assembly and perform genome annotation (Prokka) | Assembly (.fasta) | Quality reports (QUAST, BUSCO), annotation files (.gff, .faa) |
 | Week 3 | Perform RNA-seq analysis (mapping, counting, differential expression) | Trimmed RNA reads + genome | BAM files, count table, DE results |
-| Week 4 | Perform Tn-seq analysis and SNP/variant calling | Tn-seq reads + BAM files | Essential genes list, variants (.vcf) |
-| Week 5 | Visualisation and detailed result interpretation; compare with reference study | Analysis outputs (DE results, variants, annotations) | Plots, biological insights, comparison summary |
+| Week 4 | Perform antibiotic resistance analysis using ResFinder and sequence similarity analysis using BLAST | Genome assembly + gene sequences | Resistance gene results, BLAST similarity matches |
+| Week 5 | Visualisation and detailed result interpretation; compare with reference study | Analysis outputs (DE results, annotations, BLAST results) | Plots, biological insights, comparison summary |
 | Week 6 | Finalise GitHub documentation, prepare figures, and complete presentation | All results and figures | Final report, GitHub wiki, presentation slides |
 
 
@@ -64,17 +64,17 @@ Longer analyses such as genome assembly, RNA-seq processing, and functional anno
 -------
 ### 6. EXTRA ANALYSES
 
-🔸Genome Comparison
+🔸Antibiotic Resistance Analysis
 
-Tools: BLAST, ACT
+Tools: ResFinder
 
-Compares the assembled genome with a reference to assess similarity and identify structural differences.
+Identifies antimicrobial resistance genes present in the genome and provides insight into potential antibiotic resistance mechanisms.
 
-🔸Variant Analysis
+🔸Sequence Similarity Analysis
 
-Tools: SAMtools, BCFtools
+Tools: BLAST
 
-Detects SNPs and small variants, providing insights into genetic differences and potential functional impact.
+Compares query sequences against reference databases to identify similar genes and validate sequence annotations.
 
 -------
 
