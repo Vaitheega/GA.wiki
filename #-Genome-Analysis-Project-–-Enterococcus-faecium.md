@@ -182,21 +182,48 @@ BLAST analysis was performed to compare query sequences against reference databa
 ## Main Results Summary
 
 ### Assembly Quality
-- Total genome size: ~3.1 Mb
-- High N50 value (~2.76 Mb)
-- Multiple large contigs were successfully assembled
-- GC content: 37.8%
 
-These results indicate strong assembly continuity and overall assembly quality.
+The PacBio long-read assembly generated a high-quality Enterococcus faecium draft genome.
+
+Key assembly statistics obtained from QUAST and BUSCO analysis:
+
+- Total assembly size: 3,115,034 bp (~3.1 Mb)
+- Number of contigs: 10
+- Largest contig: 2,762,475 bp
+- GC content: 37.8%
+- N50 value: 2,762,475 bp
+- L50 value: 1
+- No assembly gaps were detected (0.00% gaps)
+
+The high N50 value and low contig count indicate strong assembly continuity and successful long-read genome assembly using PacBio sequencing data.
+
+The largest contig accounted for most of the genome length, suggesting that a substantial portion of the chromosome was assembled into a near-complete contiguous sequence.
 
 ### BUSCO Completeness
+
+Genome completeness was evaluated using BUSCO v5.8.2 with the bacteria_odb10 lineage dataset containing 124 conserved bacterial orthologs.
+
+BUSCO results:
+
 - 98.4% complete BUSCO genes
 - 96.8% complete and single-copy BUSCOs
 - 1.6% duplicated BUSCOs
 - 1.6% fragmented BUSCOs
 - 0.0% missing BUSCOs
 
-These results indicate a highly complete and near-complete genome assembly.
+A total of 122 out of 124 conserved bacterial BUSCO genes were completely identified in the assembly.
+
+These results indicate that the assembled genome is highly complete and contains nearly all expected conserved bacterial genes, supporting its suitability for downstream annotation, RNA-seq mapping, and functional analyses.
+
+### Assembly Evaluation Interpretation
+
+The combined QUAST, BUSCO, and MUMmer analyses demonstrated that the genome assembly had:
+- strong structural continuity
+- high completeness
+- low fragmentation
+- strong similarity to the reference genome
+
+Together, these results indicate that the PacBio assembly was highly suitable for downstream genomic and transcriptomic analyses.
 
 ### Annotation
 - ~3093 coding sequences (CDS) identified
