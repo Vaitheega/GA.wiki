@@ -235,13 +235,24 @@ Together, these results indicate that the PacBio assembly was highly suitable fo
 Genome annotation identified important genomic features and predicted coding regions within the assembled genome, providing biologically meaningful information for downstream transcriptomic and resistance analyses.
 
 ### Resistance Analysis
-- Multiple resistance-associated genes were identified using ResFinder
-- Resistance determinants linked to vancomycin resistance were detected
-- Additional antimicrobial resistance genes associated with multidrug resistance were observed
-- Resistance phenotype summary tables were generated
-- Results support classification of the isolate as a clinically relevant vancomycin-resistant Enterococcus faecium (VRE) strain
 
-The resistance analysis demonstrated the presence of clinically important antimicrobial resistance determinants consistent with multidrug-resistant Enterococcus faecium isolates.
+Antimicrobial resistance genes were identified using ResFinder analysis.
+
+The assembled Enterococcus faecium genome contained several clinically relevant resistance determinants:
+
+| Resistance Gene | Antibiotic Class | Associated Resistance |
+|-----------------|------------------|------------------------|
+| aac(6')-Ii | Aminoglycosides | Tobramycin, Gentamicin, Netilmicin |
+| msr(C) | Macrolides | Erythromycin, Telithromycin |
+| VanHAX | Glycopeptides | Vancomycin, Teicoplanin |
+
+Key findings:
+- The VanHAX operon was detected with ~100% identity and full coverage.
+- VanHAX is strongly associated with vancomycin-resistant Enterococcus faecium (VRE) strains.
+- Multiple resistance-associated genes linked to aminoglycoside and macrolide resistance were also identified.
+- The presence of these genes supports the multidrug-resistant phenotype of the isolate.
+
+The resistance analysis confirms that the isolate carries clinically important antimicrobial resistance determinants commonly associated with hospital-adapted Enterococcus faecium strains.
 
 
 ## Repository Contents
@@ -312,10 +323,11 @@ The analyses performed in this project provide important insights into how vanco
 
 RNA-seq analysis showed that many genes changed expression levels between growth in rich medium (BHI) and growth in serum conditions. These transcriptional changes indicate that *E. faecium* undergoes extensive metabolic adaptation in response to environmental stress and nutrient limitation.
 
-Several genes showed strong differential expression patterns together with statistically significant adjusted p-values, indicating clear transcriptional differences between experimental conditions.
+Several genes showed substantial log2 fold changes together with statistically significant adjusted p-values, indicating robust differential gene expression between experimental conditions.
 
-An important observation from the analysis was the likely involvement of genes associated with:
+The PCA analysis further supported these findings by demonstrating clear clustering and separation between serum and BHI samples.
 
+Important functional categories identified during differential expression analysis included:
 - metabolic adaptation
 - nutrient acquisition
 - stress response pathways
@@ -325,13 +337,30 @@ These findings are biologically consistent with the reference study by Zhang et 
 
 The observed expression patterns suggest that human serum represents a stressful and nutrient-limited environment where bacteria require coordinated physiological adaptation for survival.
 
-Assembly evaluation further demonstrated that the assembled genome was highly complete, with BUSCO analysis identifying approximately 98% complete conserved bacterial genes. This indicates that the genome assembly was suitable for downstream annotation and transcriptomic analyses.
+Assembly evaluation further demonstrated that the assembled genome was highly complete, with BUSCO analysis identifying approximately 98.4% complete conserved bacterial BUSCO genes. This indicates that the genome assembly was suitable for downstream annotation and transcriptomic analyses.
+
+The PacBio long-read assembly generated a high-quality *Enterococcus faecium* draft genome with:
+- total assembly size of approximately 3.1 Mb
+- only 10 contigs
+- N50 value of approximately 2.76 Mb
+- 0% assembly gaps
+
+These assembly statistics indicate strong assembly continuity and successful long-read genome assembly.
 
 Genome annotation identified approximately 3093 coding sequences together with multiple RNA genes, providing biologically meaningful genomic information for functional analysis.
 
-Resistance analysis further demonstrated the presence of clinically relevant antimicrobial resistance determinants, supporting the characterization of the isolate as a multidrug-resistant VRE strain.
+Resistance analysis further demonstrated the presence of clinically relevant antimicrobial resistance determinants, including:
+- VanHAX operon associated with vancomycin resistance
+- aminoglycoside resistance gene *aac(6')-Ii*
+- macrolide resistance gene *msr(C)*
+
+These findings support the characterization of the isolate as a multidrug-resistant VRE strain.
+
+MUMmer alignment analysis demonstrated strong structural similarity and genome collinearity between the assembled genome and the reference genome, supporting the overall accuracy of the assembly.
 
 Together, these findings demonstrate that successful bloodstream survival of *E. faecium* depends on coordinated metabolic adaptation, stress response mechanisms, nutrient acquisition, and antimicrobial resistance.
+
+Overall, the combined genomic and transcriptomic analyses successfully reproduced key findings from the reference study and demonstrated the value of integrated bioinformatics approaches for studying bacterial adaptation and antimicrobial resistance.
 
 ## Discussion
 
