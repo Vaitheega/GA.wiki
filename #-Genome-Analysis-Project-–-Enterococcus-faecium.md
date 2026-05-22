@@ -267,7 +267,7 @@ The repository contains:
 
 Large intermediate files and raw sequencing data were excluded because of storage limitations.
 
-Key Visualizations
+## Key Visualizations
 PCA Plot
 The PCA plot shows clear clustering between serum and BHI samples, indicating strong transcriptional differences between growth conditions.
 
@@ -316,6 +316,22 @@ The MUMmer synteny plot demonstrates structural similarity between the assembled
 - code/mummer.sh
 - code/prokka.sh
 - code/deseq2.sh
+
+### Differential Expression Findings
+
+RNA-seq analysis identified clear transcriptional differences between serum and BHI growth conditions.
+
+Genes associated with:
+- metabolic adaptation
+- nutrient acquisition
+- stress response
+- membrane transport
+
+showed significant differential expression during serum growth.
+
+The PCA and volcano plots demonstrated strong condition-specific transcriptional changes and clear separation between experimental groups.
+
+These findings are consistent with the reference study by Zhang et al. (2017), supporting the importance of metabolic adaptation and stress response mechanisms during bloodstream survival of vancomycin-resistant *Enterococcus faecium*.
 
 ## Biological Interpretation
 
